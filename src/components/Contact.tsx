@@ -52,9 +52,9 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-gray-50">
+    <section id="contact" className="py-16 md:py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 md:mb-14">
           <h2 className="text-4xl md:text-5xl mb-4 text-gray-900">Pedí tu presupuesto</h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Contanos qué necesitás y te pasamos un presupuesto sin cargo.
@@ -63,15 +63,14 @@ export function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
-            <h3 className="text-2xl mb-6 text-gray-900">Información de Contacto</h3>
+            <h3 className="text-2xl mb-6 text-gray-900">Hablá con nosotros</h3>
             <div className="space-y-6">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
                   <Phone className="text-amber-700" size={24} />
                 </div>
                 <div>
-                  <h4 className="text-gray-900 mb-1">Número de Teléfono</h4>
-                  <p className="text-gray-600">WhatsApp / Llamada</p>
+                  <h4 className="text-gray-900 mb-1">Teléfono y WhatsApp</h4>
                   <a href="tel:+541138427614" className="text-gray-600 hover:text-amber-700">011 3842-7614</a>
                   <p className="text-gray-600">Lunes a viernes: 8 a 12 h y 14 a 17 h</p>
                   <p className="text-gray-600">Sábados: 8 a 12 h</p>

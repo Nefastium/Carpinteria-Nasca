@@ -95,10 +95,11 @@ export function Transformacion() {
   }, []);
 
   return (
-    <section id="transformacion" className="py-20 bg-stone-900 text-white overflow-hidden">
+    <section id="transformacion" className="py-16 md:py-20 bg-stone-900 text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7">
-          <div className="max-w-[34rem] mx-auto">
+          {/* El alto se ajusta a la pantalla para que el mueble y la barra entren enteros */}
+          <div className="max-w-[clamp(16rem,calc((100svh-16rem)*0.75),34rem)] mx-auto">
             <div className="relative aspect-[3/4] rounded-lg overflow-hidden bg-stone-800">
               {status === "failed" ? (
                 <>

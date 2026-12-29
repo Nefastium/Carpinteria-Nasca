@@ -1,58 +1,58 @@
-import { Award, Users, Clock, CheckCircle, Star } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 
-const stats = [
-  { icon: Award, value: "+50", label: "Años de Experiencia" },
-  { icon: Users, value: "+500", label: "Clientes Satisfechos" },
-  { icon: Clock, value: "+1000", label: "Proyectos Completados" },
-  { icon: Star, value: "4,9", label: "Puntaje en Google" },
+// Cuando haya una foto de la familia en el taller, guardala en public/images
+// y cambiá estos dos datos.
+const photo = {
+  src: "/images/gabinete.webp",
+  alt: "Secreter con marquetería dentro del taller de Carpintería Nasca",
+};
+
+const facts = [
+  { value: "1968", label: "el año en que empezamos" },
+  { value: "+1000", label: "trabajos terminados" },
+  { value: "4,9", label: "de 5 en Google" },
 ];
+
+const promises = ["Garantía de calidad", "Presupuesto sin cargo", "Envíos a domicilio"];
 
 export function About() {
   return (
-    <section id="about" className="py-20 bg-amber-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 className="text-4xl md:text-5xl mb-6 text-gray-900">Sobre Nosotros</h2>
-            <p className="text-lg text-gray-600 mb-6">
-              Con más de 50 años de experiencia en carpintería fina y trabajos de madera, Carpintería Nasca se ha convertido en un nombre confiable en muebles personalizados y proyectos de renovación del hogar.
-            </p>
-            <p className="text-lg text-gray-600 mb-6">
-              Nuestro equipo combina técnicas tradicionales de trabajos de madera con innovación moderna para ofrecer resultados excepcionales que resisten la prueba del tiempo.
-            </p>
-            <p className="text-lg text-gray-600 mb-8">
-              Tenemos orgullo en cada proyecto, tratando su hogar con la misma dedicación y atención al detalle que tendríamos en el nuestro. Desde la consulta inicial hasta la instalación final, nos comprometemos a superar sus expectativas.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <div className="flex items-center gap-2 text-gray-700">
-                <CheckCircle className="text-amber-700" size={20} />
-                <span>Garantía de Calidad</span>
-              </div>
-              <div className="flex items-center gap-2 text-gray-700">
-                <CheckCircle className="text-amber-700" size={20} />
-                <span>Presupuestos sin cargo</span>
-              </div>
-              <div className="flex items-center gap-2 text-gray-700">
-                <CheckCircle className="text-amber-700" size={20} />
-                <span>Envíos y pedidos a domicilio</span>
-              </div>
-            </div>
-          </div>
+    <section id="about" className="py-16 md:py-20 bg-amber-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          loading="lazy"
+          className="w-full aspect-[4/3] lg:aspect-[5/4] object-cover rounded-lg shadow-lg"
+        />
 
-          <div className="grid grid-cols-2 gap-6">
-            {stats.map((stat, index) => (
-              <div
-                key={index}
-                className="bg-white p-8 rounded-lg shadow-md text-center"
-              >
-                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <stat.icon className="text-amber-700" size={24} />
-                </div>
-                <div className="text-4xl text-gray-900 mb-2">{stat.value}</div>
-                <div className="text-gray-600">{stat.label}</div>
+        <div>
+          <h2 className="text-4xl md:text-5xl mb-6 text-gray-900">Una familia de ebanistas</h2>
+          <p className="text-lg text-gray-700 mb-4">
+            Venimos de la ebanistería y trabajamos la madera en Berazategui desde 1968. Hoy en el taller siguen Adrián y su familia, con el
+            mismo oficio que pasó de padres a hijos.
+          </p>
+          <p className="text-lg text-gray-700 mb-8">
+            Nos contás qué necesitás, lo pensamos con vos y lo hacemos a medida.
+          </p>
+
+          <dl className="grid grid-cols-3 gap-4 border-y border-amber-200 py-6 mb-8">
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex flex-col-reverse justify-end">
+                <dt className="text-sm sm:text-base text-gray-600">{fact.label}</dt>
+                <dd className="font-semibold text-3xl sm:text-4xl text-amber-800">{fact.value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
+
+          <ul className="flex flex-wrap gap-x-6 gap-y-3">
+            {promises.map((promise) => (
+              <li key={promise} className="flex items-center gap-2 text-gray-700">
+                <CheckCircle className="text-amber-700" size={20} />
+                {promise}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

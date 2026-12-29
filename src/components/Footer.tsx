@@ -1,7 +1,11 @@
-import { Facebook, Instagram} from "lucide-react";
+import { Facebook, Instagram } from "lucide-react";
+import { useSyncExternalStore } from "react";
+import { MAPS_URL } from "../contacto";
+import { sections } from "../secciones";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  // El año se completa en el navegador: el HTML se genera al compilar y podría quedar viejo.
+  const currentYear = useSyncExternalStore(() => () => {}, () => String(new Date().getFullYear()), () => "");
 
   return (
     <footer className="bg-gray-900 text-gray-300">
@@ -9,10 +13,9 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
             <img src="/images/logo.webp" width={128} height={128} alt="Carpintería Nasca" className="h-10 w-10 mr-3 invert" />
-            <h3 className="text-2xl text-amber-500 mb-4">Carpintería Nasca</h3>
+            <h3 className="font-display font-normal text-2xl text-amber-500 mb-4">Carpintería Nasca</h3>
             <p className="text-gray-400 mb-4">
-              Servicios Profesionales de Carpintería para proyectos residenciales y comerciales. 
-              Creando excelencia en madera desde 1968.
+              Muebles a medida y restauración en Berazategui, desde 1968.
             </p>
             <div className="flex gap-4">
               <a href="https://www.facebook.com/p/Carpinter%C3%ADa-Nasca-100063639245024/?locale=es_LA" aria-label="Facebook" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-700 transition-colors">
@@ -21,45 +24,31 @@ export function Footer() {
               <a href="https://www.instagram.com/carpinteria_nasca_/" aria-label="Instagram" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-700 transition-colors">
                 <Instagram size={20} />
               </a>
-              {/*<a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-700 transition-colors">
-                <Twitter size={20} />
-              </a>
-              <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-700 transition-colors">
-                <Linkedin size={20} />
-              </a>*/}
             </div>
           </div>
 
           <div>
-            <h4 className="text-white mb-4">Links Rápidos</h4>
+            <h4 className="text-white mb-4">En esta página</h4>
             <ul className="space-y-2">
-              <li>
-                <a href="#home" className="hover:text-amber-500 transition-colors">Inicio</a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-amber-500 transition-colors">Servicios</a>
-              </li>
-              <li>
-                <a href="#novedades" className="hover:text-amber-500 transition-colors">Novedades</a>
-              </li>
-              <li>
-                <a href="#portfolio" className="hover:text-amber-500 transition-colors">Portafolio</a>
-              </li>
-              <li>
-                <a href="#about" className="hover:text-amber-500 transition-colors">Acerca de</a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-amber-500 transition-colors">Contacto</a>
-              </li>
+              {sections.map(({ id, label }) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="hover:text-amber-500 transition-colors">{label}</a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h4 className="text-white mb-4">Contacto</h4>
             <ul className="space-y-2">
-              <li>(+54) 011 3842-7614</li>
-              <li>Calle 127 N°840</li>
-              <li>Berazategui B1884, Bs As</li>
+              <li>
+                <a href="tel:+541138427614" className="hover:text-amber-500 transition-colors">011 3842-7614</a>
+              </li>
+              <li>
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-amber-500 transition-colors">
+                  Calle 127 N°840, Berazategui
+                </a>
+              </li>
             </ul>
           </div>
         </div>

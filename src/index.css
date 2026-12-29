@@ -2,4 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
-@import './theme.css';
+@font-face {
+  font-family: "Young Serif";
+  src: url("./fonts/young-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: "Young Serif", Georgia, serif;
+  }
+
+  html {
+    /* Deja lugar para el encabezado fijo al saltar a una sección */
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* La letra con carácter va solo en los títulos grandes */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h3 {
+    @apply font-semibold;
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
