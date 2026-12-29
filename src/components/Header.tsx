@@ -15,17 +15,20 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           <div className="flex items-center">
-            <img src="https://bbwyaqxtumwceuecxqzy.supabase.co/storage/v1/object/sign/CarpinteriaNasca/nasca-logo.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85ZjgwYWMwZS03Mzg2LTQ1MTYtOTBjYS00M2FjNjRjZjhlM2YiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJDYXJwaW50ZXJpYU5hc2NhL25hc2NhLWxvZ28ucG5nIiwiaWF0IjoxNzczNjk2MDkyLCJleHAiOjE4MDUyMzIwOTJ9.bFKbZ5aSX-7SbnybrR4cd6w1qqOl7pjcNmd8fSD8LeU" alt="Carpinteria Nasca" className="h-10 w-10 mr-3" />
-            <span className="text-2xl text-amber-700">Carpinteria Nasca</span>
+            <img src="/images/logo.webp" width={128} height={128} alt="Carpintería Nasca" className="h-10 w-10 mr-3" />
+            <span className="text-2xl text-amber-700">Carpintería Nasca</span>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8">
+          <nav className="hidden lg:flex space-x-8">
             <button onClick={() => scrollToSection("home")} className="text-gray-700 hover:text-amber-700 transition-colors">
               Inicio
             </button>
             <button onClick={() => scrollToSection("services")} className="text-gray-700 hover:text-amber-700 transition-colors">
                 Servicios
+            </button>
+            <button onClick={() => scrollToSection("novedades")} className="text-gray-700 hover:text-amber-700 transition-colors">
+              Novedades
             </button>
             <button onClick={() => scrollToSection("portfolio")} className="text-gray-700 hover:text-amber-700 transition-colors">
               Portafolio
@@ -40,14 +43,15 @@ export function Header() {
 
           <button
             onClick={() => scrollToSection("contact")}
-            className="hidden md:block bg-amber-700 text-white px-6 py-2 rounded-md hover:bg-amber-800 transition-colors"
+            className="hidden lg:block bg-amber-700 text-white px-6 py-2 rounded-md hover:bg-amber-800 transition-colors"
           >
             Solicitar Presupuesto
           </button>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-gray-700"
+            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            className="lg:hidden text-gray-700"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -56,15 +60,18 @@ export function Header() {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav className="md:hidden pb-4 flex flex-col space-y-4">
+          <nav className="lg:hidden pb-4 flex flex-col space-y-4">
             <button onClick={() => scrollToSection("home")} className="text-gray-700 hover:text-amber-700 transition-colors text-left">
               Inicio
             </button>
             <button onClick={() => scrollToSection("services")} className="text-gray-700 hover:text-amber-700 transition-colors text-left">
               Servicios
             </button>
+            <button onClick={() => scrollToSection("novedades")} className="text-gray-700 hover:text-amber-700 transition-colors text-left">
+              Novedades
+            </button>
             <button onClick={() => scrollToSection("portfolio")} className="text-gray-700 hover:text-amber-700 transition-colors text-left">
-              Portfolio
+              Portafolio
             </button>
             <button onClick={() => scrollToSection("about")} className="text-gray-700 hover:text-amber-700 transition-colors text-left">
               Acerca de

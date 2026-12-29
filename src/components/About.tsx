@@ -1,10 +1,10 @@
-import { Award, Users, Clock, CheckCircle } from "lucide-react";
+import { Award, Users, Clock, CheckCircle, Star } from "lucide-react";
 
 const stats = [
   { icon: Award, value: "+50", label: "Años de Experiencia" },
   { icon: Users, value: "+500", label: "Clientes Satisfechos" },
   { icon: Clock, value: "+1000", label: "Proyectos Completados" },
-  { icon: CheckCircle, value: "100%", label: "Tasa de Satisfacción" },
+  { icon: Star, value: "4,9", label: "Puntaje en Google" },
 ];
 
 export function About() {
@@ -15,7 +15,7 @@ export function About() {
           <div>
             <h2 className="text-4xl md:text-5xl mb-6 text-gray-900">Sobre Nosotros</h2>
             <p className="text-lg text-gray-600 mb-6">
-              Con mas de 50 años de experiencia en carpintería fina y trabajos de madera, Carpinteria Nasca se ha convertido en un nombre confiable en muebles personalizados y proyectos de renovación del hogar.
+              Con más de 50 años de experiencia en carpintería fina y trabajos de madera, Carpintería Nasca se ha convertido en un nombre confiable en muebles personalizados y proyectos de renovación del hogar.
             </p>
             <p className="text-lg text-gray-600 mb-6">
               Nuestro equipo combina técnicas tradicionales de trabajos de madera con innovación moderna para ofrecer resultados excepcionales que resisten la prueba del tiempo.
@@ -26,15 +26,15 @@ export function About() {
             <div className="flex flex-wrap gap-4">
               <div className="flex items-center gap-2 text-gray-700">
                 <CheckCircle className="text-amber-700" size={20} />
-                <span>Certificado & Asegurado</span>
-              </div>
-              <div className="flex items-center gap-2 text-gray-700">
-                <CheckCircle className="text-amber-700" size={20} />
                 <span>Garantía de Calidad</span>
               </div>
               <div className="flex items-center gap-2 text-gray-700">
                 <CheckCircle className="text-amber-700" size={20} />
-                <span>Consultas Gratuitas</span>
+                <span>Presupuestos sin cargo</span>
+              </div>
+              <div className="flex items-center gap-2 text-gray-700">
+                <CheckCircle className="text-amber-700" size={20} />
+                <span>Envíos y pedidos a domicilio</span>
               </div>
             </div>
           </div>

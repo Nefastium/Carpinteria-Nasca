@@ -19,12 +19,12 @@ const services = [
   {
     icon: TreePine,
     title: "Estructuras Exteriores",
-    description: "Estructuras exteriores duraderos y hermosos, pergolas y estructuras de madera para su espacio exterior.",
+    description: "Estructuras exteriores duraderas y hermosas, pérgolas y estructuras de madera para su espacio exterior.",
   },
   {
     icon: Wrench,
-    title: "Reparación de Muebles",
-    description: "Servicios expertos de reparación y restauración para traer su mueble de madera de vuelta a la vida."
+    title: "Restauración y Transformación",
+    description: "Reparamos, restauramos y transformamos muebles que ya tenés: un ropero en desuso puede volver como vitrina."
   },
   {
     icon: Hammer,
